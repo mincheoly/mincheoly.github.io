@@ -62,3 +62,8 @@ footer { margin-top: 3rem; padding: 1.25rem 0 2rem; border-top: 1px solid var(--
 .post-figure { margin: 1.75rem 0; }
 .post-figure a { display: block; }
 .photo-grid .fishing-photo { object-position: center 70%; }
+.publication-list { max-width: 53rem; margin-top: 2rem; }
+.publication-list h2 { font-size: clamp(1.25rem, 3vw, 1.6rem); letter-spacing: -.015em; }
+.publication-source { color: var(--muted); }
+.publication-authors { color: var(--muted); max-width: 75ch; }
+.publication-authors strong { color: var(--ink); }
