@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An early research note on calibration and competing metrics for cell-response predictions.">
+  <title>When a better prediction gets a worse score · Min Cheol Kim</title>
+  <link rel="stylesheet" href="../../site.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="name" href="../../">Min Cheol Kim</a>
+    <nav aria-label="Main navigation">
+      <a href="../../">Home</a>
+      <a href="../" aria-current="true">Research Blog</a>
+    </nav>
+  </header>
+  <main class="blog">
+    <article class="post">
+      <header>
+        <p class="post-date"><time datetime="2026-10">October 2026</time> · Min Cheol Kim</p>
+        <h1>When a better prediction gets a worse score</h1>
+        <p class="lede">After calibrating a model’s predictions for a new cell type, the predictions looked more like the measured cells. They also scored worse at distinguishing one perturbation from another.</p>
+      </header>
+      <figure class="post-figure">
+        <a href="figures/calibration-overview.png" aria-label="Open full-size figure: calibration overview">
+          <img src="figures/calibration-overview.png" alt="Diagram showing how measured responses from the new cell type inform a correction to the model’s predictions." width="1344" height="608" loading="lazy">
+        </a>
+        <figcaption>Calibration adjusts predictions from a pretrained model using measurements from the new cell type.</figcaption>
+      </figure>
+      <p>I wanted to know whether a small set of measurements could improve the predictions of a model that had never seen the target cell type during training. In an initial benchmark across four held-out cell lines, calibration moved the predicted cells closer to the measured ones. Across the four models I tested, a panel of 16 measurements helped on average over repeated draws from the calibration pool. For STATE, calibration matched or beat fine-tuning on expression error in three of four cell lines in the 16-measurement comparison.</p>
+      <figure class="post-figure">
+        <a href="figures/held-out-results.png" aria-label="Open full-size figure: held out results">
+          <img src="figures/held-out-results.png" alt="Energy distance fell after calibration for all four models across four held-out cell lines and generally fell further with larger panels." width="1344" height="1494" loading="lazy">
+        </a>
+        <figcaption>Energy distance before and after calibration, and across different panel sizes. Lower is better.</figcaption>
+      </figure>
+      <h2>What each score measures</h2>
+      <p>Energy distance asks how close the predicted and measured distributions are in a lower-dimensional representation of gene expression. The perturbation discrimination score (PDS) asks a different question. It checks whether a predicted response points in the direction of its matching measured response more than those of other perturbations.</p>
+      <p>A shared response can bring the predictions closer to the measured cells while making the direction of each response less distinctive. In the STATE comparison, standard PDS fell by 5–12%. When I centered the responses before scoring them, the score held steady or improved. Centering changes the question to how well the model captures differences among perturbations after accounting for what they have in common.</p>
+      <figure class="post-figure">
+        <a href="figures/metric-comparison.png" aria-label="Open full-size figure: metric comparison">
+          <img src="figures/metric-comparison.png" alt="In the STATE comparison, calibration reduced expression error and standard PDS. Centered PDS was steady or higher." width="1344" height="1108" loading="lazy">
+        </a>
+        <figcaption>STATE results with 16 measurements. The expression and discrimination metrics respond differently to calibration.</figcaption>
+      </figure>
+      <h2>What I’m checking next</h2>
+      <p>These results come from a single calibration and evaluation split. Drawing several small panels from the calibration pool helped me check sensitivity to which measurements were available within that split. I still want to see how the pattern holds up across independent splits.</p>
+      <p>Prediction-powered inference raises a related question. If I wanted to estimate an aggregate quantity, such as the mean response across unmeasured perturbations, how much could model predictions help? That would require defining the target and quantifying uncertainty. The results here evaluate prediction accuracy.</p>
+    </article>
+    <p><a href="../">All research posts</a></p>
+  </main>
+  <footer><a href="https://github.com/mincheoly">GitHub</a> <a href="https://www.linkedin.com/in/mincheoly">LinkedIn</a></footer>
+</body>
+</html>
